@@ -2,7 +2,7 @@
 
 > **Tài liệu đối chiếu độc lập (Apples-to-Apples):**
 > - **Mốc đối chứng cũ (tham khảo so sánh):** [`AI20K-Build-Phase-Cohort-5/A-012 · phase2`](https://github.com/AI20K-Build-Phase-Cohort-5/A-012/tree/main/phase2) (gồm mốc tuần 1 `bao-cao-tuan-2026-11-30.md` và mốc chốt Vòng 2 `m33-bdd100k-v3 · Tri-Arch 658M`).
-> - **Bản nâng cấp độc lập mới nhất:** **`M33 v8 Ultra · 5-Family HD Ensemble`** (chỉ giữ bản tốt nhất `70,26%` mIoU, tái kiến trúc chạy đa nền tảng **Zero-Setup** trên NVIDIA CUDA / AMD ROCm / Apple MPS / CPU / Google Colab).
+> - **Bản nâng cấp độc lập mới nhất:** **`M33 v8 Ultra · 5-Family HD Ensemble`** (chỉ giữ bản tốt nhất `70,26%` mIoU, tái kiến trúc chạy Local **Zero-Setup** trên NVIDIA CUDA / CPU / AMD ROCm / macOS).
 > - **Công bằng đánh giá tuyệt đối:** Cả hai bản đều chấm trên **CHÍNH XÁC CÙNG 998 ảnh BDD100K 10K Val khoá** với cùng mã kiểm chứng SHA-256 `c8adcbe0f759a70a6c1654da281d1bc193dfcdeb59e5223c77b4d8b46f8ad6cf` (`0%` copy nhãn GT train, `0%` rò rỉ Val 3 lớp).
 
 ![So sánh bản cũ nhóm Phase 2 vs bản mới v8 Ultra](reports/comparison/v3_vs_v8_ultra_comparison.png)
@@ -88,14 +88,14 @@
 ### Trụ cột 5: Đại tu Giao diện `SegVision Studio` & Chuyển sang Zero-Setup Đa Nền Tảng
 Bản cũ `phase2` gặp 5 rào cản lớn khi người khác tải về dùng lại:
 1. README hardcode đường dẫn máy cá nhân (`D:\VisualCode\.venv\Scripts\python.exe`), `m33-inference` bị tách rời không chạy độc lập được, và báo lỗi thiếu thư viện trên Python mới.
-2. Quá trình huấn luyện `v8 Ultra` ban đầu chạy trên card **AMD Radeon RX 7900 XT (ROCm)** — nếu giữ nguyên script/env sẽ khó chạy trên máy dùng **NVIDIA CUDA / Apple Silicon / CPU / Google Colab**.
+2. Quá trình huấn luyện `v8 Ultra` ban đầu chạy trên card **AMD Radeon RX 7900 XT (ROCm)** — nếu giữ nguyên script/env sẽ khó chạy trên máy dùng **NVIDIA CUDA / Apple Silicon / CPU**.
 3. Giao diện CustomTkinter cũ có **`1.213` widget / `362` Canvas**, gây khựng **`404 ms`** + chớp trắng mỗi lần thu/mở trên Windows Taskbar, chuyển tab mất `300–773 ms`, kéo độ phủ giật ở `~3 FPS` và khung ảnh bị cố định nhỏ `435×245`.
 
 **Giải pháp toàn diện trong bản GitHub mới này:**
-- **Zero-Setup 1-Click cho mọi hệ máy**:
-  - Windows: nhấp đúp [`RUN_M33_STUDIO.bat`](RUN_M33_STUDIO.bat) (tự tạo `.venv`, tự dò **NVIDIA GPU → cài PyTorch CUDA 12.4** / giữ **AMD ROCm** / fallback **CPU**, cài đủ `requirements.txt` và mở ngay Studio).
-  - Linux / macOS: chạy `bash run_m33.sh` (hỗ trợ **NVIDIA CUDA / AMD ROCm / Apple Silicon MPS / CPU**).
-  - Trình duyệt (không cần cài gì trên máy): mở [`notebooks/M33_v8_Ultra_ZeroSetup_Colab.ipynb`](notebooks/M33_v8_Ultra_ZeroSetup_Colab.ipynb) bằng 1 click trên **Google Colab** (tự fallback `bfloat16 → float16` cho GPU Tesla T4 miễn phí!).
+- **Chạy Local Zero-Setup 1-Click cho mọi hệ máy**:
+  - Windows: nhấp đúp [`RUN_M33_STUDIO.bat`](RUN_M33_STUDIO.bat) (tự tạo `.venv`, tự dò **NVIDIA GPU → cài PyTorch CUDA 12.4** / tự fallback **CPU** / giữ nguyên **AMD ROCm**, cài đủ `requirements.txt` và mở ngay Studio).
+  - Linux / macOS: chạy `bash run_m33.sh` (hỗ trợ **NVIDIA CUDA / Apple Silicon MPS / CPU**).
+  - Tự động chọn kiểu số an toàn theo phần cứng: `bfloat16` (RTX 30xx/40xx, RX 7000+) → `float16` (RTX 20xx, GTX 16xx) → `float32` (CPU/MPS).
   - Tích hợp sẵn **`assets/demo_samples/` (8 ảnh BDD100K Val thật + 8 GT thật đủ Ngày/Đêm/Mưa/Tuyết/Hoàng hôn)** + tự tải Baseline 15 MB và script [`scripts/download_weights.py`](scripts/download_weights.py) tải thẳng bản xịn nhất từ **GitHub Releases**.
 - **Tối ưu hiệu năng UI đo thực tế trên Windows**:
   - Widget / Canvas: `1.213 / 362` → **`173 / 35` (-90% canvas)**.
