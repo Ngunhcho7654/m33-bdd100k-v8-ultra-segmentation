@@ -1,0 +1,93 @@
+{
+  "kind": "ensemble",
+  "tta_scales": [
+    [
+      576,
+      1024
+    ],
+    [
+      704,
+      1280
+    ]
+  ],
+  "members": [
+    {
+      "path": "checkpoints/studies/student-v8-segformer-b5-hd/pilot_student/best",
+      "arch": "SegFormer-B5 v8-HD (85M)",
+      "weight": 0.3526,
+      "class_weights": [
+        0.35,
+        0.35,
+        0.35,
+        0.3,
+        0.3,
+        0.45,
+        0.45,
+        0.45,
+        0.35,
+        0.25,
+        0.35,
+        0.45,
+        0.45,
+        0.35,
+        0.3,
+        0.3,
+        0.2,
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "path": "checkpoints/studies/student-v8-convnext-large-hd/pilot_student/best",
+      "arch": "ConvNeXt-Large UPerNet v8-HD (234M)",
+      "weight": 0.2579,
+      "class_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.35,
+        0.3,
+        0.35,
+        0.35,
+        0.35,
+        0.3,
+        0.3,
+        0.3,
+        0.35,
+        0.1,
+        0.25,
+        0.25,
+        0.2,
+        0.0,
+        0.15,
+        0.25
+      ]
+    },
+    {
+      "path": "checkpoints/studies/student-v8-dinov2-large-hd/pilot_student/best",
+      "arch": "DINOv2-Large UPerNet v8-HD (339M)",
+      "weight": 0.3895,
+      "class_weights": [
+        0.4,
+        0.4,
+        0.4,
+        0.35,
+        0.4,
+        0.2,
+        0.2,
+        0.2,
+        0.35,
+        0.45,
+        0.35,
+        0.2,
+        0.45,
+        0.4,
+        0.45,
+        0.5,
+        0.8,
+        0.5,
+        0.4
+      ]
+    }
+  ]
+}

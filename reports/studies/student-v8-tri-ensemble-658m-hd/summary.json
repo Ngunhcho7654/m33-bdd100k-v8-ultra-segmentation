@@ -1,0 +1,112 @@
+{
+  "study": "student-v8-tri-ensemble-658m-hd",
+  "config": "ensemble_v8_658M_tri_specialist_2scale_upward",
+  "val_mode": "full10k",
+  "input_size": [
+    576,
+    1024
+  ],
+  "tta_scales": [
+    [
+      576,
+      1024
+    ],
+    [
+      704,
+      1280
+    ]
+  ],
+  "train_images": 2071,
+  "dev_images": 230,
+  "eval_images": 998,
+  "leaked_removed": 0,
+  "eval_fingerprint": "c8adcbe0f759a70a6c1654da281d1bc193dfcdeb59e5223c77b4d8b46f8ad6cf",
+  "baseline_miou": 0.45143650066338187,
+  "pilot_student_miou": 0.673188550837053,
+  "pilot_student_miou_18cls": 0.7043618334619689,
+  "pilot_student_tta_miou": 0.6799612340216442,
+  "pilot_student_tta_miou_18cls": 0.7108133360189944,
+  "student_vs_baseline_pp": 22.175205017367112,
+  "student_tta_vs_baseline_pp": 22.852473335826236,
+  "pilot_checkpoint": "checkpoints/studies/student-v8-tri-ensemble-658m-hd/pilot_student/best",
+  "ensemble_members": [
+    {
+      "path": "checkpoints/studies/student-v8-segformer-b5-hd/pilot_student/best",
+      "arch": "SegFormer-B5 v8-HD (85M)",
+      "weight": 0.3526,
+      "class_weights": [
+        0.35,
+        0.35,
+        0.35,
+        0.3,
+        0.3,
+        0.45,
+        0.45,
+        0.45,
+        0.35,
+        0.25,
+        0.35,
+        0.45,
+        0.45,
+        0.35,
+        0.3,
+        0.3,
+        0.2,
+        0.35,
+        0.35
+      ]
+    },
+    {
+      "path": "checkpoints/studies/student-v8-convnext-large-hd/pilot_student/best",
+      "arch": "ConvNeXt-Large UPerNet v8-HD (234M)",
+      "weight": 0.2579,
+      "class_weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.35,
+        0.3,
+        0.35,
+        0.35,
+        0.35,
+        0.3,
+        0.3,
+        0.3,
+        0.35,
+        0.1,
+        0.25,
+        0.25,
+        0.2,
+        0.0,
+        0.15,
+        0.25
+      ]
+    },
+    {
+      "path": "checkpoints/studies/student-v8-dinov2-large-hd/pilot_student/best",
+      "arch": "DINOv2-Large UPerNet v8-HD (339M)",
+      "weight": 0.3895,
+      "class_weights": [
+        0.4,
+        0.4,
+        0.4,
+        0.35,
+        0.4,
+        0.2,
+        0.2,
+        0.2,
+        0.35,
+        0.45,
+        0.35,
+        0.2,
+        0.45,
+        0.4,
+        0.45,
+        0.5,
+        0.8,
+        0.5,
+        0.4
+      ]
+    }
+  ]
+}

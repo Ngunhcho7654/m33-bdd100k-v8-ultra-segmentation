@@ -1,0 +1,22 @@
+{
+  "study": "student-v8-segformer-b5-hd",
+  "config": "configs\\rx7900xt_20gb_v8_segformer_b5_hd.json",
+  "val_mode": "full10k",
+  "input_size": [
+    576,
+    1024
+  ],
+  "train_images": 2071,
+  "dev_images": 230,
+  "eval_images": 998,
+  "leaked_removed": 0,
+  "eval_fingerprint": "c8adcbe0f759a70a6c1654da281d1bc193dfcdeb59e5223c77b4d8b46f8ad6cf",
+  "baseline_miou": 0.45143650066338187,
+  "pilot_student_miou": 0.6452142302545149,
+  "pilot_student_tta_miou": null,
+  "student_vs_baseline_pp": 19.377772959113297,
+  "control_official_miou": null,
+  "student_minus_official_pp": null,
+  "pilot_checkpoint": "checkpoints/studies/student-v8-segformer-b5-hd/pilot_student/best",
+  "control_checkpoint": null
+}

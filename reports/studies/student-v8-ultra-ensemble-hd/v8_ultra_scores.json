@@ -1,0 +1,98 @@
+{
+  "study": "student-v8-ultra-ensemble-hd",
+  "val_images": 998,
+  "student_train_images_v8": 2301,
+  "mask_vs_gt_miou_v8": 0.711431,
+  "scores": {
+    "Baseline · SegFormer-B0 (0-shot)": {
+      "miou_19": 0.451437,
+      "miou_18": 0.476516,
+      "fw_iou": 0.806138,
+      "pixel_accuracy": 0.884784,
+      "night_miou": 0.305715,
+      "wet_miou": 0.39114,
+      "train_iou": 0.0
+    },
+    "v8 ConvNeXt-Large UPerNet (234M · SP)": {
+      "miou_19": 0.640076,
+      "miou_18": 0.67524,
+      "fw_iou": 0.892459,
+      "pixel_accuracy": 0.939648,
+      "night_miou": 0.555439,
+      "wet_miou": 0.584417,
+      "train_iou": 0.007117
+    },
+    "v8 SegFormer-B5 HD (85M · SP)": {
+      "miou_19": 0.645214,
+      "miou_18": 0.677351,
+      "fw_iou": 0.890516,
+      "pixel_accuracy": 0.938579,
+      "night_miou": 0.528203,
+      "wet_miou": 0.591912,
+      "train_iou": 0.06675
+    },
+    "v8 DINOv2-Large UPerNet (339M · SP)": {
+      "miou_19": 0.651845,
+      "miou_18": 0.681859,
+      "fw_iou": 0.892415,
+      "pixel_accuracy": 0.939756,
+      "night_miou": 0.546316,
+      "wet_miou": 0.595114,
+      "train_iou": 0.111601
+    },
+    "v8 EoMT-DINOv3-Large Meta-2025 (315M · SP)": {
+      "miou_19": 0.662156,
+      "miou_18": 0.695056,
+      "fw_iou": 0.899103,
+      "pixel_accuracy": 0.943702,
+      "night_miou": 0.558135,
+      "wet_miou": 0.620625,
+      "train_iou": 0.069946
+    },
+    "v8 Tri-Arch 658M Ensemble (TTA)": {
+      "miou_19": 0.679961,
+      "miou_18": 0.710813,
+      "fw_iou": 0.901158,
+      "pixel_accuracy": 0.945329,
+      "night_miou": 0.557101,
+      "wet_miou": 0.611516,
+      "train_iou": 0.124623
+    },
+    "v8 Master 7-Model Ensemble (TTA)": {
+      "miou_19": 0.683733,
+      "miou_18": 0.715084,
+      "fw_iou": 0.901759,
+      "pixel_accuracy": 0.945809,
+      "night_miou": 0.549904,
+      "wet_miou": 0.622069,
+      "train_iou": 0.119419
+    },
+    "v8 EoMT-Large 1024 CVPR-2025 (319M · SP)": {
+      "miou_19": 0.691771,
+      "miou_18": 0.729218,
+      "fw_iou": 0.90271,
+      "pixel_accuracy": 0.946053,
+      "night_miou": 0.563152,
+      "wet_miou": 0.638866,
+      "train_iou": 0.017724
+    },
+    "v8 Ultra 5-Family Ensemble (9M · Single)": {
+      "miou_19": 0.700052,
+      "miou_18": 0.732112,
+      "fw_iou": 0.905194,
+      "pixel_accuracy": 0.947603,
+      "night_miou": 0.568756,
+      "wet_miou": 0.650359,
+      "train_iou": 0.122984
+    },
+    "v8 Ultra 5-Family Ensemble (9M · 2-Scale TTA)": {
+      "miou_19": 0.702642,
+      "miou_18": 0.734663,
+      "fw_iou": 0.905891,
+      "pixel_accuracy": 0.948096,
+      "night_miou": 0.572722,
+      "wet_miou": 0.65424,
+      "train_iou": 0.126271
+    }
+  }
+}

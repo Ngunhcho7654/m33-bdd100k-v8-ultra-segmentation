@@ -1,0 +1,17 @@
+# M33 BDD100K Semantic Segmentation v8 Ultra — Verified Dependencies
+# Compatible with Python 3.10–3.12 + PyTorch CUDA (RTX 3060 12GB+) or ROCm (RX 7900 XT 20GB)
+# IMPORTANT: transformers>=5.0.0 is required for CVPR 2025 EoMT-1024 & Meta 2025 DINOv3-EoMT.
+torch>=2.5.1
+torchvision>=0.20.1
+transformers>=5.0.0
+safetensors>=0.4.5
+huggingface_hub>=0.25.0
+numpy>=1.26.0
+scipy>=1.11.0
+pillow>=10.0.0
+opencv-python-headless>=4.9.0
+matplotlib>=3.8.0
+customtkinter>=5.2.2
+tqdm>=4.66.0
+onnx>=1.16.0
+onnxruntime>=1.18.0

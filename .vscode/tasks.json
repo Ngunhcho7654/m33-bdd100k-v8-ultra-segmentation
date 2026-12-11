@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "M33 v8 Ultra · 0. Chạy toàn bộ Unit Tests (Stage 0-8 + v8 Ultra)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$py = if (Test-Path '.venv\\Scripts\\python.exe') { '.venv\\Scripts\\python.exe' } elseif (Test-Path '..\\m33-bdd100k-data-centric-segmentation\\.venv\\Scripts\\python.exe') { '..\\m33-bdd100k-data-centric-segmentation\\.venv\\Scripts\\python.exe' } else { '..\\.venv\\Scripts\\python.exe' }; & $py -X utf8 -B -m unittest discover -s tests -p 'test_*.py' -v"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "M33 v8 Ultra · 1. Mở giao diện Desktop M33 v8 Ultra SegVision Studio (70,26% mIoU)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$env:HF_HUB_OFFLINE='1'; $env:MIOPEN_FIND_MODE='FAST'; $py = if (Test-Path '.venv\\Scripts\\python.exe') { '.venv\\Scripts\\python.exe' } elseif (Test-Path '..\\m33-bdd100k-data-centric-segmentation\\.venv\\Scripts\\python.exe') { '..\\m33-bdd100k-data-centric-segmentation\\.venv\\Scripts\\python.exe' } else { '..\\.venv\\Scripts\\python.exe' }; & $py -X utf8 -B scripts\\launch_demo.py"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "M33 v8 Ultra · 2. Suy luận mẫu ảnh BDD100K (v8_ultra_5fam + Đối chiếu Baseline + Khử mui xe)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$env:HF_HUB_OFFLINE='1'; $env:MIOPEN_FIND_MODE='FAST'; $py = if (Test-Path '.venv\\Scripts\\python.exe') { '.venv\\Scripts\\python.exe' } elseif (Test-Path '..\\m33-bdd100k-data-centric-segmentation\\.venv\\Scripts\\python.exe') { '..\\m33-bdd100k-data-centric-segmentation\\.venv\\Scripts\\python.exe' } else { '..\\.venv\\Scripts\\python.exe' }; & $py -X utf8 -B scripts\\predict.py --input data\\bdd100k\\images\\10k\\val\\7ee2f122-4dbd9d07.jpg --model v8_ultra_5fam --compare-baseline --output outputs\\demo_v8_ultra"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "M33 v8 Ultra · 3. Xuất ONNX SegFormer-B5 v8-HD (512×896) & Kiểm chứng onnxruntime",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$py = if (Test-Path '.venv\\Scripts\\python.exe') { '.venv\\Scripts\\python.exe' } elseif (Test-Path '..\\m33-bdd100k-data-centric-segmentation\\.venv\\Scripts\\python.exe') { '..\\m33-bdd100k-data-centric-segmentation\\.venv\\Scripts\\python.exe' } else { '..\\.venv\\Scripts\\python.exe' }; & $py -X utf8 -B -u scripts\\export_onnx.py"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

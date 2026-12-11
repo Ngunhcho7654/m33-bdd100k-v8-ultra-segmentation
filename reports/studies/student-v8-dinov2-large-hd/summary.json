@@ -1,0 +1,22 @@
+{
+  "study": "student-v8-dinov2-large-hd",
+  "config": "configs\\rx7900xt_20gb_v8_dinov2_large_hd.json",
+  "val_mode": "full10k",
+  "input_size": [
+    560,
+    1008
+  ],
+  "train_images": 2071,
+  "dev_images": 230,
+  "eval_images": 998,
+  "leaked_removed": 0,
+  "eval_fingerprint": "c8adcbe0f759a70a6c1654da281d1bc193dfcdeb59e5223c77b4d8b46f8ad6cf",
+  "baseline_miou": 0.45143650066338187,
+  "pilot_student_miou": 0.6518452810907024,
+  "pilot_student_tta_miou": null,
+  "student_vs_baseline_pp": 20.040878042732054,
+  "control_official_miou": null,
+  "student_minus_official_pp": null,
+  "pilot_checkpoint": "checkpoints/studies/student-v8-dinov2-large-hd/pilot_student/best",
+  "control_checkpoint": null
+}

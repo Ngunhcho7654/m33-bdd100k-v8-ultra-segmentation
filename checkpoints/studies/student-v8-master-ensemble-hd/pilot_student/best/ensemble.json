@@ -1,0 +1,197 @@
+{
+  "kind": "ensemble",
+  "tta_scales": [
+    [
+      576,
+      1024
+    ],
+    [
+      704,
+      1280
+    ]
+  ],
+  "members": [
+    {
+      "path": "checkpoints/studies/student-v6-segformer-b5-hd/pilot_student/best",
+      "arch": "SegFormer-B5 v6-HD (85M)",
+      "weight": 0.1111,
+      "class_weights": [
+        0.12,
+        0.08,
+        0.12,
+        0.06,
+        0.0,
+        0.24,
+        0.22,
+        0.2,
+        0.08,
+        0.05,
+        0.08,
+        0.2,
+        0.18,
+        0.12,
+        0.1,
+        0.06,
+        0.0,
+        0.12,
+        0.08
+      ]
+    },
+    {
+      "path": "checkpoints/studies/student-v6-convnext-large-hd/pilot_student/best",
+      "arch": "ConvNeXt-Large UPerNet v6-HD (234M)",
+      "weight": 0.1279,
+      "class_weights": [
+        0.1,
+        0.08,
+        0.11,
+        0.18,
+        0.1,
+        0.18,
+        0.28,
+        0.3,
+        0.1,
+        0.14,
+        0.1,
+        0.24,
+        0.04,
+        0.1,
+        0.14,
+        0.14,
+        0.0,
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "path": "checkpoints/studies/student-v6-dinov2-large-hd/pilot_student/best",
+      "arch": "DINOv2-Large UPerNet v6-HD (339M, shared stem)",
+      "weight": 0.1032,
+      "class_weights": [
+        0.1,
+        0.08,
+        0.1,
+        0.1,
+        0.0,
+        0.05,
+        0.08,
+        0.12,
+        0.06,
+        0.1,
+        0.06,
+        0.08,
+        0.28,
+        0.1,
+        0.26,
+        0.22,
+        0.0,
+        0.05,
+        0.12
+      ]
+    },
+    {
+      "path": "checkpoints/studies/student-v7-dinov2-large-hd/pilot_student/best",
+      "arch": "DINOv2-Large UPerNet v7-Clean-HD (339M, shared stem)",
+      "weight": 0.0684,
+      "class_weights": [
+        0.04,
+        0.03,
+        0.04,
+        0.28,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03,
+        0.24,
+        0.03,
+        0.0,
+        0.08,
+        0.04,
+        0.12,
+        0.0,
+        0.0,
+        0.32,
+        0.05
+      ]
+    },
+    {
+      "path": "checkpoints/studies/student-v8-segformer-b5-hd/pilot_student/best",
+      "arch": "SegFormer-B5 v8-HD (85M)",
+      "weight": 0.1905,
+      "class_weights": [
+        0.22,
+        0.23,
+        0.22,
+        0.08,
+        0.24,
+        0.28,
+        0.18,
+        0.14,
+        0.24,
+        0.05,
+        0.24,
+        0.22,
+        0.22,
+        0.24,
+        0.08,
+        0.14,
+        0.2,
+        0.16,
+        0.24
+      ]
+    },
+    {
+      "path": "checkpoints/studies/student-v8-convnext-large-hd/pilot_student/best",
+      "arch": "ConvNeXt-Large UPerNet v8-HD (234M)",
+      "weight": 0.1537,
+      "class_weights": [
+        0.15,
+        0.18,
+        0.15,
+        0.18,
+        0.26,
+        0.17,
+        0.18,
+        0.16,
+        0.24,
+        0.18,
+        0.25,
+        0.18,
+        0.04,
+        0.16,
+        0.1,
+        0.1,
+        0.0,
+        0.06,
+        0.18
+      ]
+    },
+    {
+      "path": "checkpoints/studies/student-v8-dinov2-large-hd/pilot_student/best",
+      "arch": "DINOv2-Large UPerNet v8-HD (339M, shared stem)",
+      "weight": 0.2453,
+      "class_weights": [
+        0.27,
+        0.32,
+        0.26,
+        0.12,
+        0.4,
+        0.08,
+        0.06,
+        0.08,
+        0.25,
+        0.24,
+        0.24,
+        0.08,
+        0.16,
+        0.24,
+        0.2,
+        0.34,
+        0.8,
+        0.24,
+        0.28
+      ]
+    }
+  ]
+}
